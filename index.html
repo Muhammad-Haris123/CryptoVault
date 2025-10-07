@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Password Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-shield-alt"></i> Advanced Password Generator</h1>
+            <p>Create secure, customizable passwords with advanced options</p>
+        </header>
+
+        <main>
+            <!-- Password Display Section -->
+            <section class="password-display">
+                <div class="password-container">
+                    <input type="text" id="generatedPassword" readonly placeholder="Your generated password will appear here">
+                    <button id="copyBtn" class="copy-btn" title="Copy to clipboard">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                    <button id="refreshBtn" class="refresh-btn" title="Generate new password">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+                <div class="password-strength">
+                    <div class="strength-bar">
+                        <div id="strengthFill" class="strength-fill"></div>
+                    </div>
+                    <span id="strengthText" class="strength-text">Password Strength</span>
+                </div>
+            </section>
+
+            <!-- Configuration Panel -->
+            <section class="config-panel">
+                <div class="config-section">
+                    <h3><i class="fas fa-cog"></i> Basic Settings</h3>
+                    
+                    <!-- Length Control -->
+                    <div class="control-group">
+                        <label for="lengthSlider">Password Length: <span id="lengthValue">12</span></label>
+                        <input type="range" id="lengthSlider" min="4" max="128" value="12" class="slider">
+                    </div>
+
+                    <!-- Character Set Options -->
+                    <div class="control-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="includeUppercase" checked>
+                            <span class="checkmark"></span>
+                            Include Uppercase Letters (A-Z)
+                        </label>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="includeLowercase" checked>
+                            <span class="checkmark"></span>
+                            Include Lowercase Letters (a-z)
+                        </label>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="includeNumbers" checked>
+                            <span class="checkmark"></span>
+                            Include Numbers (0-9)
+                        </label>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="includeSymbols" checked>
+                            <span class="checkmark"></span>
+                            Include Special Characters (!@#$%^&*)
+                        </label>
+                    </div>
+                </div>
+
+                <div class="config-section">
+                    <h3><i class="fas fa-advanced"></i> Advanced Options</h3>
+                    
+                    <div class="control-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="excludeSimilar">
+                            <span class="checkmark"></span>
+                            Exclude Similar Characters (0, O, l, 1, I)
+                        </label>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="excludeAmbiguous">
+                            <span class="checkmark"></span>
+                            Exclude Ambiguous Characters ({ } [ ] ( ) / \ ~ , ; . < >)
+                        </label>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="requireAllTypes">
+                            <span class="checkmark"></span>
+                            Require at least one character from each selected type
+                        </label>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="avoidRepeating">
+                            <span class="checkmark"></span>
+                            Avoid repeating characters
+                        </label>
+                    </div>
+                </div>
+
+                <div class="config-section">
+                    <h3><i class="fas fa-custom"></i> Custom Character Sets</h3>
+                    
+                    <div class="control-group">
+                        <label for="customChars">Custom Characters (optional):</label>
+                        <input type="text" id="customChars" placeholder="Enter custom characters to include">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="excludeChars">Exclude Characters (optional):</label>
+                        <input type="text" id="excludeChars" placeholder="Enter characters to exclude">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Action Buttons -->
+            <section class="action-buttons">
+                <button id="generateBtn" class="btn btn-primary">
+                    <i class="fas fa-magic"></i> Generate Password
+                </button>
+                <button id="savePresetBtn" class="btn btn-secondary">
+                    <i class="fas fa-save"></i> Save Preset
+                </button>
+                <button id="loadPresetBtn" class="btn btn-secondary">
+                    <i class="fas fa-folder-open"></i> Load Preset
+                </button>
+                <button id="exportSettingsBtn" class="btn btn-secondary">
+                    <i class="fas fa-download"></i> Export Settings
+                </button>
+                <button id="importSettingsBtn" class="btn btn-secondary">
+                    <i class="fas fa-upload"></i> Import Settings
+                </button>
+            </section>
+
+            <!-- Password History -->
+            <section class="password-history">
+                <h3><i class="fas fa-history"></i> Password History</h3>
+                <div id="historyList" class="history-list">
+                    <p class="no-history">No passwords generated yet</p>
+                </div>
+                <button id="clearHistoryBtn" class="btn btn-danger">
+                    <i class="fas fa-trash"></i> Clear History
+                </button>
+            </section>
+
+            <!-- Presets -->
+            <section class="presets">
+                <h3><i class="fas fa-bookmark"></i> Quick Presets</h3>
+                <div class="preset-buttons">
+                    <button class="preset-btn" data-preset="basic">Basic (8 chars, letters + numbers)</button>
+                    <button class="preset-btn" data-preset="strong">Strong (16 chars, all types)</button>
+                    <button class="preset-btn" data-preset="maximum">Maximum (32 chars, all types)</button>
+                    <button class="preset-btn" data-preset="memorable">Memorable (12 chars, no similar)</button>
+                    <button class="preset-btn" data-preset="pin">PIN (6 digits only)</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Toast Notifications -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
